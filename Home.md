@@ -27,6 +27,77 @@ will generate several binaries in the ```cmd``` directory.
 
 ### Run Autumn on a single node
 
+we create a 4-nodes cluster for local testing.
+
+#### start autumn-manager
+```
+goreman start
+```
+or run cmd 
+```
+./autumn-manager --dir sm1.db --name sm1 --listen-client-urls http://127.0.0.1:2379 --advertise-client-urls http://127.0.0.1:2379 --listen-peer-urls http://127.0.0.1:12380  --advertise-peer-urls http://127.0.0.1:12380 --initial-cluster-token sm-cluster-1 --initial-cluster 'sm1=http://127.0.0.1:12380' --initial-cluster-state new --listen-grpc 127.0.0.1:3401
+```
+
+```autumn-manager``` is an embedded ETCD which has the same parameters as ETCD except the "--listen-grpc".
+"--listen-grpc" is used by StreamManager to accept stream-layer's request. If any error happens, check autumn-manager's log file: manager.log
+
+all persist data of ```autumn-manager``` is in "sm1.db".
+
+#### setup extent_node and start
+After ```autumn-manager``` is started. 
+
+```
+make format
+```
+
+This will simulate that 4 nodes are created for this cluster. 
+Each node has its own data directory:("store1", "store2", "store3" and "store4"). 
+```autumn-client``` will format the data directory and register the data directories on ```autumn-manager```.
+
+
+After each node's directories is registered, ```autumn-client``` will generate a config file ```.toml``` for each node.
+
+For example:
+local "store1" is registered as ID is 1, its directories are "sda" and "sdb"
+```
+ID = 1
+ListenUrl = "127.0.0.1:4001"
+Dirs = ["store1/sda", "store1/sdb"]
+WalDir = "store1/wal"
+```
+
+Run
+```
+goreman start
+```
+to start these 4 nodes.
+
+#### start autumn-ps
+
+```
+goreman start
+```
+
+or 
+
+```
+./autumn-ps --listen 127.0.0.1:9951 --psID 10 --smAddr 127.0.0.1:3401 --etcdAddr 127.0.0.1:2379
+```
+It will connect to localhost's ```autumn-manager``` and register itself as PSID 10.
+
+
+#### bootstrap cluster and put/get object
+
+```
+cd cmd/autumn-client
+./autumn-client bootstrap
+```
+this will create the *first* Partition for this cluster. ```autumn-manager``` will
+deploy this Partition on any PartitionServer and split partition automatically
+
+
+
+
 
 
 
