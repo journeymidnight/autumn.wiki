@@ -2,7 +2,7 @@
 
 Autumn is a distributed key/value storage where keys and values could be arbitrary bytes system. the key should be less than 512 bytes and the value should be less than 64MB. The architecture is based on paper [Windows Azure Storage](https://www.sigops.org/s/conferences/sosp/2011/current/2011-Cascais/11-calder-online.pdf)
 
-Check [Basic Operations]() and [Architecture]()
+Check [Basic Operations](https://github.com/journeymidnight/autumn/wiki/Basic-Operations) and [Architecture]()
 
 
 ## Getting Started
