@@ -29,6 +29,14 @@ will generate several binaries in the ```cmd``` directory.
 
 we create a 4-nodes cluster for local testing.
 
+#### Install [goreman](https://github.com/mattn/goreman)
+
+```
+go get github.com/mattn/goreman
+```
+
+and add $GOPATH/bin in PATH
+
 #### start autumn-manager
 ```
 goreman start
