@@ -38,6 +38,7 @@ go get github.com/mattn/goreman
 and add $GOPATH/bin in PATH
 
 #### start autumn-manager
+
 ```
 goreman start
 ```
@@ -103,6 +104,15 @@ cd cmd/autumn-client
 this will create the *first* Partition for this cluster. ```autumn-manager``` will
 deploy this Partition on any PartitionServer and split partition automatically
 
+
+#### Debug-tools
+
+##### Etcdviewer
+
+Etcdviewer is used to look up the internal data structure of StreamManager and PartitionManager. Etcdviewer requires [fyne](https://github.com/fyne-io/fyne), if it is build in ubuntu, install package ```libgl1-mesa-dev``` first
+
+
+##### Validblock
 
 
 
