@@ -8,30 +8,18 @@ cd contrib/docker/
 docker-compose up
 ```
 
-It will open port 2379 for etcd connection and 9955 for partition server..
+It will open port 2379 for etcd connection and 9955 for partition server.
 
-#### Configure a DNS.
-
-MacOS:
-
-Since [docker network does not support internal IP](https://docs.docker.com/desktop/mac/networking/#i-cannot-ping-my-containers
-). after the cluster is setup, edit /etc/hosts add a new entry:
+or 
 ```
-127.0.0.1 partition-server
+docker-compose up --scale extent-node=3
 ```
-
-Linux:
-
-Start a [DNS-proxy server](https://github.com/mageddo/dns-proxy-server)
-
-```
-sh linuxhost_run_dns.sh
-```
+to start 3 nodes.
 
 
-#### Bootstrap: create the very first region which has 1 replics
+#### Bootstrap: create the very first region which has 1 replicas
 
-build the client binariy
+build the client binary
 ```
 cd cmd/autumn-client
 make
@@ -40,7 +28,7 @@ make
 And you can see logs from ```partition-server``` which is like this:
 ```
 ...
-replayed log number:0, mit size is 106, time taken 2ms, read size 0
+replayed log number:0, mt size is 106, time taken 2ms, read size 0
 ```
 
 #### Usage
