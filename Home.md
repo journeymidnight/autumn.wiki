@@ -99,7 +99,7 @@ It will connect to localhost's ```autumn-manager``` and register itself as PSID 
 
 ```
 cd cmd/autumn-client
-./autumn-client bootstrap
+./autumn-client bootstrap --replicaiton 2+1
 ```
 this will create the *first* Partition for this cluster. ```autumn-manager``` will
 deploy this Partition on any PartitionServer and split partition automatically
